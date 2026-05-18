@@ -1,0 +1,9 @@
+workspace,item_name,item_kind,owner_email,usage_this_week,usage_last_week,usage_two_weeks_ago,failed_count,item_size_gb,overloaded_minutes
+Marketing Analytics,Sales Dashboard,Report,sarah.chen@company.com,4200,1100,980,12,2.3,45
+Finance Dashboard,Monthly P&L,Dataset,james.wong@company.com,890,850,820,2,0.8,0
+HR Workspace,Headcount Report,Report,lisa.park@company.com,3800,400,380,47,1.2,90
+IT Operations,Server Monitoring,Dataflow,mike.johnson@company.com,1200,1150,1100,0,0.5,5
+Supply Chain,Inventory Tracker,Dataset,anna.liu@company.com,5100,1600,1400,8,3.1,60
+Executive Reports,Board Summary,Report,david.kim@company.com,950,900,880,1,0.4,0
+Sales West,Pipeline Report,Dataset,tom.garcia@company.com,2100,1950,2000,3,1.1,10
+Legal Compliance,Audit Trail,Dataflow,rachel.brown@company.com,4900,500,480,31,2.8,75
