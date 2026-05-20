@@ -154,7 +154,10 @@ to the resource owner manually.
 | Day 2 | PII tokenization | ✅ Complete |
 | Day 2 | First name extraction from email | ✅ Complete |
 | Day 2 | Token restoration after AI response | ✅ Complete |
-
+| Day 3 | HTML email delivery via Gmail SMTP | ✅ Complete |
+| Day 3 | Markdown to HTML conversion | ✅ Complete |
+| Day 3 | Pre-addressed operator review emails | ✅ Complete |
+| Day 3 | TLS encrypted sending via SMTP_SSL | ✅ Complete |
 ---
 
 ## Roadmap
@@ -250,6 +253,31 @@ Security — App Password scoped to one account. Professionalism
 dedicated sending identity for all Automating Min projects.
 Actual address stored in .env — never in README or code.
 
+**Security layers in the pipeline — three distinct risks addressed:**
+
+1. **AI transmission risk** — PII tokenization ensures real names
+   and emails never reach Gemini. AI only sees __TOKEN__ placeholders.
+
+2. **Data in transit risk** — SMTP_SSL on port 465 encrypts the
+   connection between the script and Gmail servers. Same TLS standard
+   used by enterprise email infrastructure globally.
+
+3. **Human error risk** — operator review before forwarding. Nothing
+   reaches the owner without deliberate human action.
+
+**Current limitations (acceptable for this stage):**
+- Gmail is not end-to-end encrypted — Google can read content.
+  Acceptable for operational alerts. Not acceptable for HIPAA,
+  financial account numbers, or government IDs.
+- No SPF/DKIM email authentication — requires a custom domain.
+  Future upgrade when Automating Min has its own domain.
+- No email audit log — planned for Day 4.
+
+**What enterprises add beyond this:**
+- DLP scanning on outbound emails (Microsoft 365 / Google Workspace)
+- Custom domain with SPF/DKIM/DMARC records
+- Email audit trail with retention policies
+
 ---
 
 ## LinkedIn Series
@@ -259,7 +287,7 @@ Each build phase is documented publicly on LinkedIn under
 
 - Day 1: Built the surge detection and AI email drafting pipeline
 - Day 2: Added PII tokenization — real values never transmitted to AI
-- Day 3: Coming — HTML email delivery with human approval workflow
+- Day 3: HTML email delivery with human approval workflow and security analysis
 
 ---
 
