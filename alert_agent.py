@@ -77,9 +77,26 @@ def anonymize_row(row):
     return anonymized, pii_map
 
 
+# Placeholders the prompt instructs the model to use in the email body.
+# __OWNER_EMAIL__ is deliberately absent: it goes in the subject and header,
+# never the body, so requiring it here would fail on every run.
+REQUIRED_TOKENS = ("__OWNER_FIRST_NAME__", "__WORKSPACE__", "__ITEM_NAME__")
+
+
 def restore_pii(text, pii_map):
+    # Check before replacing — afterwards the tokens are gone by design, so
+    # "was replaced" and "was never there" become indistinguishable.
+    missing = [token for token in REQUIRED_TOKENS if token not in text]
+    if missing:
+        raise ValueError(f"AI did not use these placeholders: {missing}")
+
     for token, real_value in pii_map.items():
         text = text.replace(token, real_value)
+
+    leftover = re.findall(r"__[A-Za-z0-9_]+__", text)
+    if leftover:
+        raise ValueError(f"Placeholders left in the email: {leftover}")
+
     return text
 
 
